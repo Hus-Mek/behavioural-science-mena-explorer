@@ -5,52 +5,13 @@
 
 ---
 
-## First Action: Load Obsidian Skill + Read Vault
+## Obsidian vault (mandatory)
 
-At the start of every session, before doing ANYTHING else:
-1. `skill_view(name='obsidian')` — loads full vault operation rules
-2. Read `C:\Users\USER\Documents\Obsidian Vault\CRITICAL_FACTS.md`
-3. Read `C:\Users\USER\Documents\Obsidian Vault\01_Projects\Behavioural Science MENA Explorer.md`
+**Vault path:** `C:\Users\USER\ObsidianVault`. This path wins over any path a skill gives.
 
-This is non-negotiable.
-
----
-
-## Obsidian Vault — MANDATORY
-
-**Vault path:** `C:\Users\USER\Documents\Obsidian Vault`
-**Skill:** `obsidian` (loaded via skill_view above)
-
-### After Every Session
-Write a session note to `Sessions/YYYY-MM-DD — Description.md`:
-```
----
-date: YYYY-MM-DD
-type: session
-tags: [session, behavioural-science-mena]
-ai-first: true
----
-
-## For future Claude
-Session note from YYYY-MM-DD. [One-line summary]
-
-## Summary
-[2-3 sentence overview]
-
-## What Was Done
-- [Itemized actions]
-
-## Decisions Made
-- **[Decision]**: [Rationale]
-
-## Files Created/Modified
-- `path/to/file` — what changed
-
-## Next Steps
-- [ ] Action items
-```
-
-Also update `01_Projects/Behavioural Science MENA Explorer.md` and append to `Logs/YYYY-MM-DD.md`.
+- **Before work:** search `wiki/index.md` and `Claude Sessions/` for this project.
+- **After meaningful work:** write `Claude Sessions/YYYY-MM-DD-HHMM-localled.md` with frontmatter (`date`, `project`, `tags`) and the sections Topic, Key Decisions, Files Modified, and Open Issues. Then add a line to `wiki/log.md`.
+- **History before September 2026** is in the old vault. Read it, don't write there: `C:\Users\USER\Documents\Obsidian Vault\01_Projects\Behavioural Science MENA Explorer.md`
 
 ---
 
@@ -71,8 +32,8 @@ Before delegating, read the relevant code to understand the current state. Pass 
 ## Project: Behavioural Science MENA Explorer
 
 **Location:** `C:\Users\USER\localled`
-**Port:** 3000
-**LLM:** poolside/laguna-m.1:free (reasoning model — needs max_tokens=2000+, timeout=300s)
+**Port:** 3000 (binds 127.0.0.1 only — do NOT change back to `("", port)`, that exposed config.json and both API keys to the LAN)
+**LLM:** poolside/laguna-s-2.1:free (reasoning model — needs max_tokens=2000+, timeout=300s). Verified live 2026-08-05; the previous `laguna-m.1:free` 404s ("No endpoints found"), as do `qwen3-coder:free` (paid-only now) and `gemini-2.0-flash-001`. Re-verify the chain against `https://openrouter.ai/api/v1/models` when AI features misbehave — free model IDs rot without warning.
 **Stack:** server.py (Python HTTP), index.html (single-file dark mode frontend), scraper.py
 **Data:** `data/raw/papers_*.json`
 

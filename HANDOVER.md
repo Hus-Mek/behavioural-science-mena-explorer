@@ -11,11 +11,8 @@ Copy this entire block as your first message to start a new session:
 GitHub: https://github.com/Hus-Mek/behavioural-science-mena-explorer
 
 ### First Actions (do these before anything else)
-1. Load Obsidian skill: `skill_view(name='obsidian')`
-2. Read vault context:
-   - `C:\Users\USER\Documents\Obsidian Vault\CRITICAL_FACTS.md`
-   - `C:\Users\USER\Documents\Obsidian Vault\01_Projects\Behavioural Science MENA Explorer.md`
-   - `C:\Users\USER\Documents\Obsidian Vault\Sessions\` (latest session notes)
+1. Follow the vault rules in `AGENTS.md`
+2. Read the project history: `C:\Users\USER\Documents\Obsidian Vault\01_Projects\Behavioural Science MENA Explorer.md`
 3. Start the server: `cd C:\Users\USER\localled && python server.py`
 4. Open http://localhost:3000
 
@@ -65,14 +62,6 @@ GitHub: https://github.com/Hus-Mek/behavioural-science-mena-explorer
 3. **Concepts** — AI clustering with paper count input, cluster cards, unclustered section
 4. **Chat** — RAG chat with history, clickable citations, references table
 5. **Tools** — API key input, scraper controls (preset grid + custom queries), batch analysis, server controls
-
-### Obsidian Vault Rules (mandatory)
-After every meaningful work session:
-1. Write session note to `Sessions/YYYY-MM-DD — Description.md`
-2. Update `01_Projects/Behavioural Science MENA Explorer.md`
-3. Append to `Logs/YYYY-MM-DD.md`
-
-Format: frontmatter (date/type/tags/ai-first), "For future Claude" summary, Summary, What Was Done, Decisions, Files Modified, Next Steps.
 
 ### Pending Roadmap
 **Phase 1 (Critical):** Dedup papers, loading spinners, error retry, request validation, rate limiting
